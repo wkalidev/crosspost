@@ -82,11 +82,9 @@ export function bannedPhrasesIn(text: string): string[] {
  * line, or after a colon) is skipped, since it is capitalized anyway.
  */
 export function newProperNouns(output: string, source: string): string[] {
-  const known = new Set(
-    withoutUrls(source)
-      .toLowerCase()
-      .match(/[\p{L}][\p{L}\p{N}'’-]*/gu) ?? [],
-  );
+  const words = withoutUrls(source).toLowerCase().match(/[\p{L}][\p{L}\p{N}'’-]*/gu) ?? [];
+  // "GeckoTerminal's" in the source makes "GeckoTerminal" known too.
+  const known = new Set(words.flatMap((w) => [w, w.replace(/['’]s$/, "")]));
   const hits = new Set<string>();
   const text = withoutUrls(stripThreadNumbers(output));
   for (const m of text.matchAll(/[\p{Lu}][\p{L}\p{N}'’-]*/gu)) {

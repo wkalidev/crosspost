@@ -74,6 +74,10 @@ describe("newProperNouns", () => {
     expect(newProperNouns("Built by Alex in Paris for USDC holders.", source)).toEqual(["Alex", "Paris"]);
     expect(newProperNouns("3/ Then I met Sam.", source)).toEqual(["Sam"]);
   });
+  it("knows a name that only appears with 's in the source", () => {
+    expect(newProperNouns("it matched GeckoTerminal", "matched GeckoTerminal's page")).toEqual([]);
+  });
+
   it("ignores sentence starters and words from the source", () => {
     expect(newProperNouns("The pools were fake. Telegram has a limit. When USDC fell.", source)).toEqual([]);
   });
