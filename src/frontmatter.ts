@@ -27,6 +27,8 @@ export const frontMatterSchema = z.object({
   cover_image: url("cover_image").optional(),
   canonical_url: url("canonical_url").optional(),
   series: z.string().trim().min(1).optional(),
+  /** Name of the thing you shipped, used as the AI Lounge Ship title. */
+  product: z.string().trim().min(1).max(120).optional(),
   links: z.record(z.string(), url("each link")).default({}),
   built_with: z.array(z.string().trim().min(1)).default([]),
   ai_assisted: z.boolean({ error: "ai_assisted must be true or false" }).default(false),
