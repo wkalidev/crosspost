@@ -21,7 +21,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "banner": "tsx scripts/make-banner.ts",
-    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build",
+    "logo": "tsx scripts/make-logo.ts"
   },
   "keywords": [
     "cli",
@@ -56,6 +57,7 @@
     "@resvg/resvg-js": "2.6.2",
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
+    "opentype.js": "2.0.2",
     "tsup": "9.0.0",
     "tsx": "4.23.16",
     "typescript": "6.0.3",

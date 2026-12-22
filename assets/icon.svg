@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="crosspost">
+  <rect width="512" height="512" rx="116" fill="#0C1022"/>
+  <path d="M92 132h104l48 48v200a20 20 0 0 1-20 20H92a20 20 0 0 1-20-20V152a20 20 0 0 1 20-20z" fill="#FFFFFF"/>
+  <path d="M196 132v48h48z" fill="#C9CFE6"/>
+  <rect x="100" y="216" width="92" height="20" rx="10" fill="#0C1022"/>
+  <rect x="100" y="260" width="116" height="20" rx="10" fill="#0C1022"/>
+  <rect x="100" y="304" width="72" height="20" rx="10" fill="#0C1022"/>
+  <g fill="none" stroke="#D6F048" stroke-width="30" stroke-linecap="round">
+    <path d="M268 266C330 266 340 150 398 150"/>
+    <path d="M268 266H398"/>
+    <path d="M268 266C330 266 340 382 398 382"/>
+  </g>
+  <g fill="#D6F048">
+    <circle cx="420" cy="150" r="34"/>
+    <circle cx="420" cy="266" r="34"/>
+    <circle cx="420" cy="382" r="34"/>
+  </g></svg>
