@@ -28,7 +28,7 @@ crosspost variants posts/my-post.md   # LinkedIn, X and AI Lounge versions in ou
 <div align="center">
   <img alt="crosspost check, devto, variants and copy in a terminal" src="docs/demo.gif" width="100%">
   <br>
-  <sub>Placeholder made from real output. Render the full 20-second demo with <code>vhs docs/demo.tape</code>.</sub>
+  <sub>Recorded with <a href="https://github.com/charmbracelet/vhs">VHS</a> from <code>docs/demo.tape</code>, fully offline.</sub>
 </div>
 
 ## Why
