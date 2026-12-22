@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea to make crosspost better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem, not the solution. "I post to Bluesky too and..." is perfect.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Fits the project
+      options:
+        - label: It does not need a paid API, or it stays optional.
+        - label: It never invents facts or numbers that aren't in the post.

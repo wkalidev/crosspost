@@ -1,0 +1,32 @@
+name: Bug report
+description: Something crosspost did wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran and what you saw. Remove any API keys before pasting.
+      placeholder: crosspost variants posts/my-post.md
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: post
+    attributes:
+      label: Front matter (optional)
+      description: The front matter of the post, if it helps reproduce the problem.
+      render: yaml
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Output of `crosspost --version` and `node --version`, plus your OS.
+      placeholder: crosspost 0.1.0, node v24.12.0, Windows 11
+    validations:
+      required: true
