@@ -21,7 +21,7 @@ export async function publishToDevto(
       ? { article: await client.updateArticle(id, article), action: "updated" as const }
       : { article: await client.createArticle(article), action: "created" as const };
   await log.add({
-    file: post.file,
+    file: post.file.replace(/\\/g, "/"),
     slug: post.slug,
     platform: "devto",
     action: result.action,
