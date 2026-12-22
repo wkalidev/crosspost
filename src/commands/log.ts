@@ -1,6 +1,15 @@
 import { PostLog } from "../log.js";
 import { bold, dim } from "../ui.js";
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** "2026-12-22T17:27:00.000Z" → "2026-12-22 18:27" in the machine's time zone. The log itself stays UTC. */
+export function formatLocalDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 export async function logCommand({ slug }: { slug?: string } = {}): Promise<void> {
   const entries = (await new PostLog().all()).filter((e) => !slug || e.slug === slug);
   if (!entries.length) {
@@ -8,7 +17,7 @@ export async function logCommand({ slug }: { slug?: string } = {}): Promise<void
     return;
   }
   const rows = entries.map((e) => [
-    e.date.slice(0, 16).replace("T", " "),
+    formatLocalDate(e.date),
     e.file.replace(/\\/g, "/"),
     e.platform,
     `${e.action}${e.platform === "devto" ? (e.published ? " (public)" : " (draft)") : ""}`,
